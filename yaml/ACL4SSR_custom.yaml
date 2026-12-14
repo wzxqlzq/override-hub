@@ -449,7 +449,8 @@ rule-providers:
     type: http
 
 rules:
-  # 海外券商域名和 IP 分流优先于国内直连规则。
+  # 富途进程、券商域名和 IP 分流优先于后续规则。
+  - PROCESS-NAME,FTNN,💹 海外券商
   - RULE-SET,Broker,💹 海外券商
   - RULE-SET,BrokerSupplement,💹 海外券商
   - PROCESS-NAME,FTNN.exe,💹 海外券商
