@@ -9,6 +9,16 @@
 
 ### YAML
 
+#### [ACL4SSR 自定义覆写](yaml/ACL4SSR_custom.yaml)
+
+`💬 OpenAi` 直接包含订阅中的美国和狮城节点，排除名称中含“备用”的节点。两个地区共用一个候选列表，其他业务的地区组保留原来的测速方式。
+
+`💬 OpenAi` 在使用时每 120 秒通过各节点向 `https://chatgpt.com/api/auth/session` 发起不带登录凭据的 HEAD 请求，超时 5 秒。`fallback` 按列表顺序选择首个返回 HTTP 200 的节点。更新覆写后，可在运行配置中核对组成员、测试地址和 `expected-status`。
+
+这项检查只能验证 ChatGPT 会话接口的可达性。登录、API 调用和 Codex 长连接仍需按实际请求单独验证。
+
+#### 其他示例
+
 [布丁狗的订阅转换.yaml](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/%E5%B8%83%E4%B8%81%E7%8B%97%E7%9A%84%E8%AE%A2%E9%98%85%E8%BD%AC%E6%8D%A2.yaml)
 
 [ACL4SSR_Online_Full.yaml](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/ACL4SSR_Online_Full.yaml)
