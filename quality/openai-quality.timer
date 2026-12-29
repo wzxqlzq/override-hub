@@ -1,0 +1,9 @@
+[Unit]
+Description=Receive the router's signed OpenAi quality counters every six hours
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:11:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

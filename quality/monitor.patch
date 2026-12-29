@@ -1,0 +1,10 @@
+--- monitor.lua
++++ monitor.lua
+@@ -141,6 +141,7 @@
+       for _, target in ipairs(split_words(test_urls_text)) do
+         local endpoint = "/group/" .. urlencode(name) .. "/delay?timeout="
+           .. tostring(timeout_ms) .. "&url=" .. urlencode(target)
++        if target == "https://chatgpt.com/api/auth/session" then endpoint = endpoint .. "&expected=200" end
+         local delays = decode_api(endpoint)
+         if type(delays) ~= "table" then
+           delays = {}

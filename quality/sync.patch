@@ -1,0 +1,27 @@
+--- sync.py
++++ sync.py
+@@ -150,6 +150,15 @@
+     home_src_sha=hashlib.sha256(data[HOME_FILE]).hexdigest()
+     data[HOME_FILE]=render_home(data[HOME_FILE])
+     render_vpn(data)
++    last=json.loads((ROOT/'current'/'source.json').read_bytes())
++    names=last.get('openai')
++    if names:
++        from quality.quality import render
++        data[SMART_FILE]=render(data[SMART_FILE],names)
++    publish(data,rev,home_src_sha,names,last.get('quality_ts',0))
++
++
++def publish(data,rev,home_src_sha,names,quality_ts):
+     cur=ROOT/'current'
+     if cur.is_symlink() and all((cur/k).is_file() and (cur/k).read_bytes()==v for k,v in data.items()):
+         print('Verified main '+rev[:12]+', no content changes')
+@@ -163,6 +172,8 @@
+         validate(temp)
+         meta={'home_template_sha256':home_src_sha,'repo':REPO,'commit':rev,'time':datetime.datetime.now().astimezone().isoformat(),
+               'sha256':{k:hashlib.sha256(v).hexdigest() for k,v in data.items()}}
++        if names:
++            meta.update(openai=names,quality_ts=quality_ts)
+         (temp/'source.json').write_text(json.dumps(meta,indent=2)+'\n')
+         final='release-'+rev[:12]+'-'+temp.name.split('-')[-1]
+         temp.rename(ROOT/final)

@@ -17,6 +17,8 @@
 
 家庭 Sub-Store 为软路由发布 `VPN-Smart`。同步服务为通用 `VPN` 单独生成兼容版本，仅将此组还原为 `fallback` 并移除 `strategy`。`HomeSync` 继续使用下方独立模板。
 
+家庭软路由通过[节点质量筛选脚本](quality/README.md)每 6 小时更新一次 `VPN-Smart` 中的 `💬 OpenAi` 候选名单。基础模板保留完整地区筛选，运行名单只在内网生成。
+
 这项检查只能验证 ChatGPT 会话接口的可达性。登录、API 调用和 Codex 长连接仍需按实际请求单独验证。
 
 #### [FlClash 家庭模式（Sub-Store）](yaml/FlClash-Home-Sync.yaml)
