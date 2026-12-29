@@ -17,6 +17,12 @@
 
 这项检查只能验证 ChatGPT 会话接口的可达性。登录、API 调用和 Codex 长连接仍需按实际请求单独验证。
 
+#### [FlClash 家庭模式（Sub-Store）](yaml/FlClash-Home-Sync.yaml)
+
+在 Sub-Store 中新建独立的 Mihomo 配置文件，选择已有的节点集合，在生成节点后使用这份 YAML 覆写。部署时在私有副本中将 `server: home-router.invalid` 替换为家庭 SOCKS5 地址，确认端口和 UDP 支持。客户端订阅该文件的生成地址。仓库模板不含节点或订阅凭据，不能直接作为客户端订阅。
+
+`+proxies` 保留集合节点并加入家庭软路由。局域网优先直连，macOS 的 FTNN、辅助进程和富途应用包内进程使用海外券商组。其他公网连接交给家庭软路由。券商候选组排除软路由，候选为空时拒绝连接。请在 FlClash 使用规则模式并开启进程识别与 TUN。离家前切回常规订阅。
+
 #### 其他示例
 
 [布丁狗的订阅转换.yaml](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/%E5%B8%83%E4%B8%81%E7%8B%97%E7%9A%84%E8%AE%A2%E9%98%85%E8%BD%AC%E6%8D%A2.yaml)

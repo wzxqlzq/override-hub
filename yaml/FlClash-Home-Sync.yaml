@@ -1,0 +1,87 @@
+# Sub-Store mihomoConfig 覆写，搭配已生成 proxies 的集合使用。
+# 发布时在私有环境中把 home-router.invalid 替换为本地 SOCKS5 服务器地址。
+# +proxies 在集合节点前添加出口。券商候选组必须排除这个出口。
+mode: rule
+allow-lan: false
+find-process-mode: always
+ipv6: false
+
++proxies:
+  - name: 🏠 家庭软路由
+    type: socks5
+    server: home-router.invalid
+    port: 7891
+    udp: true
+
+proxy-groups:
+  - name: 💹 海外券商
+    type: select
+    proxies:
+      - 🇭🇰 香港节点
+      - 🇸🇬 狮城节点
+      - 🚀 手动切换
+      - ♻️ 自动选择
+
+  - name: 🇭🇰 香港节点
+    type: url-test
+    include-all: true
+    exclude-filter: '^🏠 家庭软路由$'
+    empty-fallback: REJECT
+    filter: '(?i)^(?!.*备用).*(港|HK|Hong Kong|HongKong|hongkong)'
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+
+  - name: 🇸🇬 狮城节点
+    type: url-test
+    include-all: true
+    exclude-filter: '^🏠 家庭软路由$'
+    empty-fallback: REJECT
+    filter: '(?i)^(?!.*备用).*(新加坡|坡|狮城|SG|Singapore)'
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+
+  - name: 🚀 手动切换
+    type: select
+    include-all: true
+    exclude-filter: '^🏠 家庭软路由$'
+    empty-fallback: REJECT
+
+  - name: ♻️ 自动选择
+    type: url-test
+    include-all: true
+    exclude-filter: '^🏠 家庭软路由$'
+    empty-fallback: REJECT
+    filter: '(?i)^(?!.*备用).*'
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+
+rules:
+  - "DOMAIN-SUFFIX,localhost,DIRECT"
+  - "DOMAIN-SUFFIX,local,DIRECT"
+  - "DOMAIN-SUFFIX,lan,DIRECT"
+  - "DOMAIN-SUFFIX,home.arpa,DIRECT"
+  - "IP-CIDR,0.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve"
+  - "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve"
+  - "IP-CIDR,169.254.0.0/16,DIRECT,no-resolve"
+  - "IP-CIDR,224.0.0.0/4,DIRECT,no-resolve"
+  - "IP-CIDR,255.255.255.255/32,DIRECT,no-resolve"
+  - "IP-CIDR,::1/128,DIRECT,no-resolve"
+  - "IP-CIDR,fc00::/7,DIRECT,no-resolve"
+  - "IP-CIDR,fe80::/10,DIRECT,no-resolve"
+  - "IP-CIDR,ff00::/8,DIRECT,no-resolve"
+  - "PROCESS-NAME,FTNN,💹 海外券商"
+  - "PROCESS-NAME,FTNN Helper,💹 海外券商"
+  - "PROCESS-NAME,FTNN Helper (GPU),💹 海外券商"
+  - "PROCESS-NAME,FTNN Helper (Plugin),💹 海外券商"
+  - "PROCESS-NAME,FTNN Helper (Renderer),💹 海外券商"
+  - "PROCESS-PATH-REGEX,^/Applications/富途牛牛[.]app/Contents/.*,💹 海外券商"
+  - "MATCH,🏠 家庭软路由"
