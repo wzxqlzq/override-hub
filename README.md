@@ -13,7 +13,9 @@
 
 `💬 OpenAi` 直接包含订阅中的美国和狮城节点，排除名称中含“备用”的节点。两个地区共用一个候选列表，其他业务的地区组保留原来的测速方式。
 
-`💬 OpenAi` 在使用时每 120 秒通过各节点向 `https://chatgpt.com/api/auth/session` 发起不带登录凭据的 HEAD 请求，超时 5 秒。`fallback` 按列表顺序选择首个返回 HTTP 200 的节点。更新覆写后，可在运行配置中核对组成员、测试地址和 `expected-status`。
+此模板需要支持 Smart 的 OpenClash 内核。`💬 OpenAi` 使用 `type: smart` 和 `strategy: sticky-sessions`，由 OpenClash 的 Smart 设置控制 LightGBM 和数据采集。每 120 秒按需检查 `https://chatgpt.com/api/auth/session`，预期 HTTP 200，超时 5 秒。
+
+家庭 Sub-Store 为软路由发布 `VPN-Smart`。同步服务为通用 `VPN` 单独生成兼容版本，仅将此组还原为 `fallback` 并移除 `strategy`。`HomeSync` 继续使用下方独立模板。
 
 这项检查只能验证 ChatGPT 会话接口的可达性。登录、API 调用和 Codex 长连接仍需按实际请求单独验证。
 
